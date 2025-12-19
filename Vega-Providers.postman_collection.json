@@ -1,0 +1,484 @@
+{
+  "info": {
+    "name": "Vega Providers API",
+    "description": "Complete API collection for testing Vega Providers server",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "network_url",
+      "value": "http://192.168.2.107:3001",
+      "type": "string"
+    },
+    {
+      "key": "provider",
+      "value": "uhd",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Server Health & Status",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Simple health check to verify server is running"
+          },
+          "response": []
+        },
+        {
+          "name": "Server Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["status"]
+            },
+            "description": "Get detailed server status including available providers and build time"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Providers List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/providers",
+              "host": ["{{base_url}}"],
+              "path": ["providers"]
+            },
+            "description": "Returns array of all available provider names"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Build & Configuration",
+      "item": [
+        {
+          "name": "Get Manifest",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/manifest.json",
+              "host": ["{{base_url}}"],
+              "path": ["manifest.json"]
+            },
+            "description": "Get the manifest file with all provider configurations"
+          },
+          "response": []
+        },
+        {
+          "name": "Trigger Rebuild",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/build",
+              "host": ["{{base_url}}"],
+              "path": ["build"]
+            },
+            "description": "Manually trigger a rebuild of all providers"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Provider Modules - UHD",
+      "item": [
+        {
+          "name": "UHD - Get Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/uhd/catalog.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "uhd", "catalog.js"]
+            },
+            "description": "Get UHD provider's catalog (categories and genres)"
+          },
+          "response": []
+        },
+        {
+          "name": "UHD - Get Meta Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/uhd/meta.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "uhd", "meta.js"]
+            },
+            "description": "Get UHD provider's metadata module"
+          },
+          "response": []
+        },
+        {
+          "name": "UHD - Get Posts Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/uhd/posts.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "uhd", "posts.js"]
+            },
+            "description": "Get UHD provider's posts module (browse and search)"
+          },
+          "response": []
+        },
+        {
+          "name": "UHD - Get Stream Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/uhd/stream.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "uhd", "stream.js"]
+            },
+            "description": "Get UHD provider's streaming links module"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Provider Modules - MOD",
+      "item": [
+        {
+          "name": "MOD - Get Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/mod/catalog.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "mod", "catalog.js"]
+            },
+            "description": "Get MOD provider's catalog"
+          },
+          "response": []
+        },
+        {
+          "name": "MOD - Get Meta Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/mod/meta.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "mod", "meta.js"]
+            },
+            "description": "Get MOD provider's metadata module"
+          },
+          "response": []
+        },
+        {
+          "name": "MOD - Get Posts Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/mod/posts.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "mod", "posts.js"]
+            },
+            "description": "Get MOD provider's posts module"
+          },
+          "response": []
+        },
+        {
+          "name": "MOD - Get Stream Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/mod/stream.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "mod", "stream.js"]
+            },
+            "description": "Get MOD provider's streaming module"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Provider Modules - LuxMovies",
+      "item": [
+        {
+          "name": "LuxMovies - Get Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/luxMovies/catalog.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "luxMovies", "catalog.js"]
+            },
+            "description": "Get LuxMovies provider's catalog"
+          },
+          "response": []
+        },
+        {
+          "name": "LuxMovies - Get Meta Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/luxMovies/meta.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "luxMovies", "meta.js"]
+            },
+            "description": "Get LuxMovies provider's metadata module"
+          },
+          "response": []
+        },
+        {
+          "name": "LuxMovies - Get Posts Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/luxMovies/posts.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "luxMovies", "posts.js"]
+            },
+            "description": "Get LuxMovies provider's posts module"
+          },
+          "response": []
+        },
+        {
+          "name": "LuxMovies - Get Stream Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/luxMovies/stream.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "luxMovies", "stream.js"]
+            },
+            "description": "Get LuxMovies provider's streaming module"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Provider Modules - PrimeMirror",
+      "item": [
+        {
+          "name": "PrimeMirror - Get Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/primeMirror/catalog.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "primeMirror", "catalog.js"]
+            },
+            "description": "Get PrimeMirror provider's catalog"
+          },
+          "response": []
+        },
+        {
+          "name": "PrimeMirror - Get Meta Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/primeMirror/meta.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "primeMirror", "meta.js"]
+            },
+            "description": "Get PrimeMirror provider's metadata module"
+          },
+          "response": []
+        },
+        {
+          "name": "PrimeMirror - Get Posts Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/primeMirror/posts.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "primeMirror", "posts.js"]
+            },
+            "description": "Get PrimeMirror provider's posts module"
+          },
+          "response": []
+        },
+        {
+          "name": "PrimeMirror - Get Episodes Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/primeMirror/episodes.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "primeMirror", "episodes.js"]
+            },
+            "description": "Get PrimeMirror provider's episodes module"
+          },
+          "response": []
+        },
+        {
+          "name": "PrimeMirror - Get Stream Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/primeMirror/stream.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "primeMirror", "stream.js"]
+            },
+            "description": "Get PrimeMirror provider's streaming module"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Provider Modules - Dynamic",
+      "item": [
+        {
+          "name": "Get Catalog (Variable Provider)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/{{provider}}/catalog.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "{{provider}}", "catalog.js"]
+            },
+            "description": "Get catalog for any provider (use {{provider}} variable)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Meta Module (Variable Provider)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/{{provider}}/meta.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "{{provider}}", "meta.js"]
+            },
+            "description": "Get meta module for any provider"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Posts Module (Variable Provider)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/{{provider}}/posts.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "{{provider}}", "posts.js"]
+            },
+            "description": "Get posts module for any provider"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Stream Module (Variable Provider)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/{{provider}}/stream.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "{{provider}}", "stream.js"]
+            },
+            "description": "Get stream module for any provider"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Episodes Module (Variable Provider)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/dist/{{provider}}/episodes.js",
+              "host": ["{{base_url}}"],
+              "path": ["dist", "{{provider}}", "episodes.js"]
+            },
+            "description": "Get episodes module for any provider (if available)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "All Providers - Catalog",
+      "item": [
+        {
+          "name": "1cinevood - Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/dist/1cinevood/catalog.js"
+          }
+        },
+        {
+          "name": "4khdhub - Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/dist/4khdhub/catalog.js"
+          }
+        },
+        {
+          "name": "animetsu - Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/dist/animetsu/catalog.js"
+          }
+        },
+        {
+          "name": "flixhq - Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/dist/flixhq/catalog.js"
+          }
+        },
+        {
+          "name": "hiAnime - Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/dist/hiAnime/catalog.js"
+          }
+        }
+      ]
+    }
+  ]
+}

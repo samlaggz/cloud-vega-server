@@ -31,6 +31,9 @@ class DevServer {
 
     // Serve static files from dist directory
     this.app.use("/dist", express.static(this.distDir));
+    
+    // Serve admin panel
+    this.app.use("/admin", express.static(path.join(__dirname, "admin")));
 
     // JSON parsing
     this.app.use(express.json());
@@ -108,17 +111,60 @@ class DevServer {
       res.json({ status: "healthy", timestamp: new Date().toISOString() });
     });
 
+    // Admin: Get providers with manifest data
+    this.app.get("/admin/providers", (req, res) => {
+      try {
+        const manifestPath = path.join(this.currentDir, "manifest.json");
+        if (fs.existsSync(manifestPath)) {
+          const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+          res.json({ providers: manifest });
+        } else {
+          res.status(404).json({ error: "Manifest not found" });
+        }
+      } catch (error) {
+        res.status(500).json({ error: error.message });
+      }
+    });
+
+    // Admin: Update providers (enable/disable)
+    this.app.post("/admin/providers", (req, res) => {
+      try {
+        const { providers } = req.body;
+        const manifestPath = path.join(this.currentDir, "manifest.json");
+        
+        if (!fs.existsSync(manifestPath)) {
+          return res.status(404).json({ error: "Manifest not found" });
+        }
+
+        // Update manifest with new disabled states
+        fs.writeFileSync(manifestPath, JSON.stringify(providers, null, 2));
+        
+        res.json({ success: true, message: "Providers updated successfully" });
+      } catch (error) {
+        res.status(500).json({ error: error.message });
+      }
+    });
+
+    // Admin panel redirect
+    this.app.get("/", (req, res) => {
+      res.redirect("/admin");
+    });
+
     // 404 handler
     this.app.use((req, res) => {
       res.status(404).json({
         error: "Not found",
         availableEndpoints: [
+          "GET / - Redirect to admin panel",
+          "GET /admin - Admin panel",
           "GET /manifest.json",
           "GET /dist/:provider/:file",
           "POST /build",
           "GET /status",
           "GET /providers",
           "GET /health",
+          "GET /admin/providers - Get providers for admin",
+          "POST /admin/providers - Update providers",
         ],
       });
     });
@@ -163,11 +209,17 @@ class DevServer {
 
 📡 Server URL: http://localhost:${this.port}
 📱 Mobile Test URL: http://${localIp}:${this.port}
+🎨 Admin Panel: http://localhost:${this.port}/admin
 
 💡 Usage:
   1. Run 'npm run auto' to to start the dev server ☑️
   2. Update vega app to use: http://${localIp}:${this.port}
   3. Test your providers!
+  4. Manage providers at: http://localhost:${this.port}/admin
+
+🔐 Admin Login:
+  Email: mirzasam76@gmail.com
+  Password: Deathbringer42069@
 
 🔄 Auto-rebuild: POST to /build to rebuild after changes
       `);

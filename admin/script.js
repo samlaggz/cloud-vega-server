@@ -1,6 +1,6 @@
 // Configuration
 const CONFIG = {
-    API_BASE: 'http://localhost:3001',
+    API_BASE: window.location.origin,
     ADMIN_EMAIL: 'mirzasam76@gmail.com',
     ADMIN_PASSWORD: 'Deathbringer42069@'
 };

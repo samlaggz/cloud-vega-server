@@ -119,44 +119,101 @@
                 </div>
             </div>
 
-            <!-- Actions Bar -->
-            <div class="actions-bar">
-                <div class="search-box">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <path d="m21 21-4.35-4.35"></path>
-                    </svg>
-                    <input type="text" id="searchInput" placeholder="Search providers...">
-                </div>
-                <div class="action-buttons">
-                    <button class="btn btn-outline" id="selectAllBtn">Select All</button>
-                    <button class="btn btn-outline" id="deselectAllBtn">Deselect All</button>
-                    <button class="btn btn-primary" id="saveChangesBtn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                            <polyline points="7 3 7 8 15 8"></polyline>
-                        </svg>
-                        Save Changes
-                    </button>
-                    <button class="btn btn-secondary" id="rebuildBtn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="23 4 23 10 17 10"></polyline>
-                            <polyline points="1 20 1 14 7 14"></polyline>
-                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-                        </svg>
-                        Rebuild
-                    </button>
-                </div>
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <button class="tab-button active" data-tab="providersTab">Providers</button>
+                <button class="tab-button" data-tab="updatesTab">Updates</button>
             </div>
 
-            <!-- Providers Grid -->
-            <div class="providers-section">
-                <h2>Provider Management</h2>
-                <div class="providers-grid" id="providersGrid">
-                    <!-- Providers will be loaded here -->
+            <!-- Providers Tab -->
+            <section class="tab-content active" id="providersTab">
+                <div class="actions-bar">
+                    <div class="search-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search providers...">
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-outline" id="selectAllBtn">Select All</button>
+                        <button class="btn btn-outline" id="deselectAllBtn">Deselect All</button>
+                        <button class="btn btn-primary" id="saveChangesBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            Save Changes
+                        </button>
+                        <button class="btn btn-secondary" id="rebuildBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <polyline points="1 20 1 14 7 14"></polyline>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                            </svg>
+                            Rebuild
+                        </button>
+                    </div>
                 </div>
-            </div>
+
+                <div class="providers-section">
+                    <h2>Provider Management</h2>
+                    <div class="providers-grid" id="providersGrid">
+                        <!-- Providers will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Updates Tab -->
+            <section class="tab-content" id="updatesTab">
+                <div class="updates-section">
+                    <h2>App Update Configuration</h2>
+                    <form id="updatesForm" class="updates-form">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="updatePlatform">Platform</label>
+                                <input type="text" id="updatePlatform" name="platform" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="updateVersionCode">Version Code</label>
+                                <input type="number" id="updateVersionCode" name="versionCode" min="0" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="updateVersionName">Version Name</label>
+                                <input type="text" id="updateVersionName" name="versionName" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="updateForced">Force Update</label>
+                                <select id="updateForced" name="isForced" required>
+                                    <option value="true">Yes</option>
+                                    <option value="false">No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="updateDownloadUrl">Download URL</label>
+                            <input type="url" id="updateDownloadUrl" name="downloadUrl" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="updateReleaseNotes">Release Notes</label>
+                            <textarea id="updateReleaseNotes" name="releaseNotes" rows="4" required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="saveUpdatesBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                    <polyline points="7 3 7 8 15 8"></polyline>
+                                </svg>
+                                Save Updates
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
         </main>
 
         <!-- Toast Notifications -->

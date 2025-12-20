@@ -8,6 +8,7 @@ const CONFIG = {
 // State
 let providersData = [];
 let originalProvidersState = {};
+let updatesData = { updates: [] };
 
 // Authentication
 function login(email, password) {
@@ -86,10 +87,11 @@ document.getElementById('logoutBtn').addEventListener('click', logout);
 // Load Dashboard
 async function loadDashboard() {
     try {
-        showToast('Loading providers...', 'info');
-        await fetchProviders();
+        showToast('Loading dashboard...', 'info');
+        await Promise.all([fetchProviders(), fetchUpdates()]);
         updateStats();
         renderProviders();
+        populateUpdatesForm();
     } catch (error) {
         console.error('Error loading dashboard:', error);
         showToast('Error loading dashboard', 'error');
@@ -114,6 +116,21 @@ async function fetchProviders() {
     } catch (error) {
         console.error('Error fetching providers:', error);
         showToast('Error fetching providers', 'error');
+    }
+}
+
+// Fetch Updates
+async function fetchUpdates() {
+    try {
+        const response = await fetch(`${CONFIG.API_BASE}/admin/updates`);
+        if (!response.ok) throw new Error('Failed to fetch updates');
+
+        const data = await response.json();
+        updatesData = data && Array.isArray(data.updates) ? data : { updates: [] };
+    } catch (error) {
+        console.error('Error fetching updates:', error);
+        updatesData = { updates: [] };
+        showToast('Error fetching updates', 'error');
     }
 }
 
@@ -180,6 +197,32 @@ function renderProviders(searchTerm = '') {
             </div>
         </div>
     `).join('');
+}
+
+function ensureUpdateRecord() {
+    if (!updatesData.updates || updatesData.updates.length === 0) {
+        updatesData.updates = [
+            {
+                platform: '',
+                versionCode: 0,
+                versionName: '',
+                downloadUrl: '',
+                releaseNotes: '',
+                isForced: false
+            }
+        ];
+    }
+    return updatesData.updates[0];
+}
+
+function populateUpdatesForm() {
+    const update = ensureUpdateRecord();
+    document.getElementById('updatePlatform').value = update.platform || '';
+    document.getElementById('updateVersionCode').value = update.versionCode ?? '';
+    document.getElementById('updateVersionName').value = update.versionName || '';
+    document.getElementById('updateDownloadUrl').value = update.downloadUrl || '';
+    document.getElementById('updateReleaseNotes').value = update.releaseNotes || '';
+    document.getElementById('updateForced').value = update.isForced ? 'true' : 'false';
 }
 
 // Toggle Provider
@@ -280,6 +323,47 @@ document.getElementById('rebuildBtn').addEventListener('click', async () => {
     }
 });
 
+// Save Updates
+document.getElementById('updatesForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const btn = document.getElementById('saveUpdatesBtn');
+    const originalHTML = btn.innerHTML;
+
+    try {
+        btn.disabled = true;
+        btn.innerHTML = '<div class="spinner"></div> Saving...';
+
+        const updatedRecord = {
+            platform: document.getElementById('updatePlatform').value.trim(),
+            versionCode: Number(document.getElementById('updateVersionCode').value),
+            versionName: document.getElementById('updateVersionName').value.trim(),
+            downloadUrl: document.getElementById('updateDownloadUrl').value.trim(),
+            releaseNotes: document.getElementById('updateReleaseNotes').value.trim(),
+            isForced: document.getElementById('updateForced').value === 'true'
+        };
+
+        ensureUpdateRecord();
+        updatesData.updates[0] = updatedRecord;
+
+        const response = await fetch(`${CONFIG.API_BASE}/admin/updates`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ updates: updatesData.updates })
+        });
+
+        if (!response.ok) throw new Error('Failed to save updates');
+
+        showToast('Updates saved successfully!', 'success');
+    } catch (error) {
+        console.error('Error saving updates:', error);
+        showToast('Error saving updates', 'error');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+    }
+});
+
 // Toast Notifications
 function showToast(message, type = 'info') {
     const container = document.getElementById('toastContainer');
@@ -306,4 +390,27 @@ function showToast(message, type = 'info') {
 }
 
 // Initialize
-document.addEventListener('DOMContentLoaded', checkAuth);
+document.addEventListener('DOMContentLoaded', () => {
+    setupTabs();
+    checkAuth();
+});
+
+function setupTabs() {
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const targetId = button.dataset.tab;
+
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            button.classList.add('active');
+            const targetContent = document.getElementById(targetId);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+        });
+    });
+}

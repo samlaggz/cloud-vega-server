@@ -5,6 +5,19 @@ const fs = require("fs");
 const { execSync } = require("child_process");
 const os = require("os");
 
+const DEFAULT_UPDATES = {
+  updates: [
+    {
+      platform: "android",
+      versionCode: 156,
+      versionName: "3.2.7",
+      downloadUrl: "https://cdn.example.com/vega-v3.2.7.apk",
+      releaseNotes: "Bug fixes and stability improvements",
+      isForced: true,
+    },
+  ],
+};
+
 /**
  * Local development server for testing providers
  */
@@ -14,6 +27,7 @@ class DevServer {
     this.port = 3001;
     this.distDir = path.join(__dirname, "dist");
     this.currentDir = path.join(__dirname);
+    this.updatesPath = path.join(this.currentDir, "updates.json");
 
     this.setupMiddleware();
     this.setupRoutes();
@@ -52,7 +66,14 @@ class DevServer {
       console.log(`Serving manifest from: ${manifestPath}`);
 
       if (fs.existsSync(manifestPath)) {
-        res.sendFile(manifestPath);
+        try {
+          const providers = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+          const updates = this.getUpdatesData().updates;
+          res.json({ providers, updates });
+        } catch (error) {
+          console.error("Error reading manifest:", error);
+          res.status(500).json({ error: "Failed to read manifest" });
+        }
       } else {
         res.status(404).json({ error: "Manifest not found. Run build first." });
       }
@@ -145,6 +166,30 @@ class DevServer {
       }
     });
 
+    // Admin: Get update metadata
+    this.app.get("/admin/updates", (req, res) => {
+      try {
+        res.json(this.getUpdatesData());
+      } catch (error) {
+        res.status(500).json({ error: error.message });
+      }
+    });
+
+    // Admin: Update metadata
+    this.app.post("/admin/updates", (req, res) => {
+      try {
+        const { updates } = req.body;
+        if (!Array.isArray(updates)) {
+          return res.status(400).json({ error: "Invalid updates payload" });
+        }
+
+        this.saveUpdatesData({ updates });
+        res.json({ success: true, message: "Updates saved successfully" });
+      } catch (error) {
+        res.status(500).json({ error: error.message });
+      }
+    });
+
     // Admin panel redirect
     this.app.get("/", (req, res) => {
       res.redirect("/admin");
@@ -179,6 +224,31 @@ class DevServer {
       .readdirSync(this.distDir, { withFileTypes: true })
       .filter((item) => item.isDirectory())
       .map((item) => item.name);
+  }
+
+  getUpdatesData() {
+    try {
+      if (!fs.existsSync(this.updatesPath)) {
+        fs.writeFileSync(this.updatesPath, JSON.stringify(DEFAULT_UPDATES, null, 2));
+        return DEFAULT_UPDATES;
+      }
+
+      const raw = fs.readFileSync(this.updatesPath, "utf8");
+      const parsed = JSON.parse(raw);
+
+      if (!parsed || !Array.isArray(parsed.updates)) {
+        throw new Error("Invalid updates file");
+      }
+
+      return parsed;
+    } catch (error) {
+      console.error("Error reading updates data:", error);
+      return DEFAULT_UPDATES;
+    }
+  }
+
+  saveUpdatesData(data) {
+    fs.writeFileSync(this.updatesPath, JSON.stringify(data, null, 2));
   }
 
   getBuildTime() {

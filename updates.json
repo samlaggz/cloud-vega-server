@@ -1,0 +1,12 @@
+{
+  "updates": [
+    {
+      "platform": "android",
+      "versionCode": 156,
+      "versionName": "3.2.7",
+      "downloadUrl": "https://cdn.example.com/vega-v3.2.7.apk",
+      "releaseNotes": "Bug fixes and stability improvements",
+      "isForced": true
+    }
+  ]
+}
